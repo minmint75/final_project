@@ -3,6 +3,7 @@ package com.example.final_project.mapper;
 import com.example.final_project.dto.*;
 import com.example.final_project.entity.*;
 import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.util.Collections;
 import java.util.List;
@@ -10,6 +11,19 @@ import java.util.stream.Collectors;
 
 @Component
 public class EntityDtoMapper {
+
+    private String formatImageUrl(String imagePath) {
+        if (imagePath == null || imagePath.isEmpty() || imagePath.startsWith("http")) {
+            return imagePath;
+        }
+        try {
+            String baseUrl = ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
+            return baseUrl + "/uploads/" + imagePath;
+        } catch (Exception e) {
+            // Fallback if not in a request context
+            return imagePath;
+        }
+    }
 
     public QuestionResponseDto toQuestionResponseDto(Question question) {
         if (question == null) {
@@ -70,7 +84,7 @@ public class EntityDtoMapper {
             return null;
         }
         return new TeacherResponseDto(teacher.getTeacherId(), teacher.getUsername(), teacher.getEmail(),
-                teacher.getAvatar());
+                formatImageUrl(teacher.getAvatar()));
     }
 
     public StudentResponseDto toStudentResponseDto(Student student) {
@@ -78,7 +92,7 @@ public class EntityDtoMapper {
             return null;
         }
         return new StudentResponseDto(student.getStudentId(), student.getUsername(), student.getEmail(),
-                student.getAvatar());
+                formatImageUrl(student.getAvatar()));
     }
 
     public ExamQuestionResponseDto toExamQuestionResponseDto(ExamQuestion examQuestion) {
