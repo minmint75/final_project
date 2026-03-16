@@ -86,6 +86,7 @@ public class ExamServiceImpl implements ExamService {
         // Thêm câu hỏi vào exam
         Exam finalExam = exam;
         AtomicInteger index = new AtomicInteger(0);
+        List<Long> libraryIds = dto.getLibraryQuestionIds() != null ? dto.getLibraryQuestionIds() : new ArrayList<>();
         List<ExamQuestion> examQuestions = dto.getQuestionIds().stream().map(qid -> {
             Question question = questionRepository.findById(qid)
                     .orElseThrow(
@@ -94,6 +95,7 @@ public class ExamServiceImpl implements ExamService {
                     .exam(finalExam)
                     .question(question)
                     .orderIndex(index.getAndIncrement())
+                    .fromLibrary(libraryIds.contains(qid))
                     .build();
         }).collect(Collectors.toList());
 
@@ -147,6 +149,7 @@ public class ExamServiceImpl implements ExamService {
             exam.getExamQuestions().clear();
         }
         AtomicInteger index = new AtomicInteger(0);
+        List<Long> libraryIds = dto.getLibraryQuestionIds() != null ? dto.getLibraryQuestionIds() : new ArrayList<>();
         dto.getQuestionIds().forEach(qid -> {
             Question question = questionRepository.findById(qid)
                     .orElseThrow(
@@ -155,6 +158,7 @@ public class ExamServiceImpl implements ExamService {
                     .exam(exam)
                     .question(question)
                     .orderIndex(index.getAndIncrement())
+                    .fromLibrary(libraryIds.contains(qid))
                     .build();
             exam.getExamQuestions().add(examQuestion);
         });

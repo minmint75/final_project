@@ -89,6 +89,7 @@ public class EntityDtoMapper {
         dto.setExamQuestionId(examQuestion.getExamQuestionId());
         dto.setOrderIndex(examQuestion.getOrderIndex());
         dto.setQuestion(toQuestionResponseDto(examQuestion.getQuestion()));
+        dto.setFromLibrary(examQuestion.isFromLibrary());
         return dto;
     }
 
