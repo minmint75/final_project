@@ -26,6 +26,9 @@ public class ExamRequestDto {
 
     private List<Long> questionIds;
 
+    // IDs of questions that come from the question library (subset of questionIds)
+    private List<Long> libraryQuestionIds;
+
     @NotNull(message = "Danh mục không được để trống")
     private Long categoryId;
 

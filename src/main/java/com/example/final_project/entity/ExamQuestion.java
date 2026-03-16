@@ -28,4 +28,8 @@ public class ExamQuestion {
 
     @Column(name = "order_index")
     private Integer orderIndex;
+
+    @Builder.Default
+    @Column(name = "from_library", nullable = false, columnDefinition = "boolean default false")
+    private boolean fromLibrary = false;
 }

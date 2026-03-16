@@ -13,4 +13,5 @@ public class ExamQuestionResponseDto {
     private QuestionResponseDto question;
     private Integer orderIndex;
     private Long examQuestionId;
+    private boolean fromLibrary;
 }
